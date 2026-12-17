@@ -52,4 +52,13 @@ export default defineConfig({
   server: {
     port: 8080
   },
+  build: {
+    rollupOptions: {
+      onwarn (warning, warn) {
+        const { code, message } = warning;
+        if (code === "CIRCULAR_DEPENDENCY" && (message.includes("semantic-ui-react") || message.includes("@okta/okta-signin-widget"))) return;
+        throw new Error(warning);
+      }
+    }
+  }
 })
