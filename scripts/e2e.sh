@@ -2,7 +2,7 @@
 
 DIR=$(cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd)
 source $DIR/utils/local.sh
-source ${OKTA_HOME}/${REPO}/scripts/setup.sh
+source ${OKTA_HOME}/${REPO}/scripts/setup.sh 22.22.2
 
 setup_service java 1.8.222
 setup_service google-chrome-stable 121.0.6167.85-1
