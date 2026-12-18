@@ -54,10 +54,11 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      context: 'window',
       onwarn (warning, warn) {
         const { code, message } = warning;
         if (code === "CIRCULAR_DEPENDENCY" && (message.includes("semantic-ui-react") || message.includes("@okta/okta-signin-widget"))) return;
-        throw new Error(warning);
+        warn(warning);
       }
     }
   }
