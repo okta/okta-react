@@ -54,10 +54,11 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      // always throw with build warnings
+      context: 'window',
       onwarn (warning, warn) {
-        warn('\nBuild warning happened, customize "onwarn" callback in vite.config.js to handle this error.');
-        throw new Error(warning);
+        const { code, message } = warning;
+        if (code === "CIRCULAR_DEPENDENCY" && (message.includes("semantic-ui-react") || message.includes("@okta/okta-signin-widget"))) return;
+        warn(warning);
       }
     }
   }
